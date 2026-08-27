@@ -1,0 +1,35 @@
+‎Build a high-end, mobile-first 'Atelier & Fashion AI' SaaS for tailors in Tanzania. The app must solve three main problems: Visual Style Preview (The Hook), Measurement Management, and Order Tracking.
+‎
+‎Core Architecture and Features to Build:
+‎
+‎1. AI Virtual Preview (The Core Hook):
+‎- Create a feature where a tailor uploads a close-up photo of a fabric (kitambaa).
+‎- Dropdown selector for garment types: 'Gauni la Harusi/Suti', 'Sketi', 'Suruali', 'Kaptura', 'Shati'.
+‎- Integrate an AI Image-to-Image / Virtual Try-On workflow using the Replicate API (specifically leveraging 'ControlNet Texture' or 'Kling AI Virtual Try-on API').
+‎- The system must take the uploaded fabric texture and wrap it seamlessly onto a realistic 3D human fashion model wearing the selected garment style to show a high-fidelity "final look" preview before cutting.
+‎
+‎2. Smart Measurement Vault:
+‎- A dedicated database table to store 20+ specific body measurements per customer (Chest, Waist, Hips, Shoulder, Sleeve Length, etc.).
+‎- Link these measurements dynamically to every new order.
+‎
+‎3. Order Lifecycle Dashboard (Kanban & Calendar):
+‎- A mobile-friendly Kanban board showing orders in stages: 'New Order', 'Cutting', 'Sewing', 'Fitting', and 'Ready for Pickup'.
+‎- A Calendar view showing upcoming delivery deadlines to prevent tailors from delaying customer clothes.
+‎
+‎4. Visual Fabric & Style Locker:
+‎- For every order card, allow the tailor to upload two attachments: a photo of the physical fabric and a photo of the design reference chosen by the customer.
+‎
+‎5. Automated Client Communication:
+‎- Connect the app status changes to an SMS/WhatsApp gateway (mock Africa's Talking API structure).
+‎- When the tailor moves an order status to 'Ready for Pickup', trigger an automatic Swahili notification text: "Habari [Customer Name], vazi lako lipo tayari Msufini Tailors. Karibu kwa majaribio na kuchukua."
+‎
+‎6. UI/UX Design:
+‎- Design a luxury minimalist user interface (Grayscale with high whitespace and subtle gold or dark grey accents).
+‎- Dual-language support or toggle for English and Swahili.
+‎- The interface must be completely optimized for mobile screens (mobile-first), as tailors in Tanzania run their businesses from smartphones.
+‎
+‎Technical Stack Preference:
+‎- Frontend: React / Vite + Tailwind CSS.
+‎- Database & Authentication: Supabase (PostgreSQL) to store client profiles, measurements, and order logs securely.
+‎- AI Generation: Embedded API connectors for image processing.
+‎
