@@ -2,9 +2,11 @@ import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/db'
 import { orders } from '@/db/schemas/schema'
 import { desc } from 'drizzle-orm'
+import { ensureSchema } from '@/lib/ensure-schema'
 
 export async function GET() {
   try {
+    await ensureSchema()
     const rows = await db.select().from(orders).orderBy(desc(orders.createdAt))
     return NextResponse.json(rows)
   } catch (e) {
@@ -14,6 +16,7 @@ export async function GET() {
 
 export async function POST(req: NextRequest) {
   try {
+    await ensureSchema()
     const body = await req.json()
     const orderNumber = `MSF-${Date.now().toString().slice(-5)}`
     const [row] = await db

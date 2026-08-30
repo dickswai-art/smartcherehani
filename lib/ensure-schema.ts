@@ -52,7 +52,10 @@ const DDL: string[] = [
   )`,
 ]
 
+let ensured = false
+
 export async function ensureSchema(): Promise<void> {
+  if (ensured) return
   const url = process.env.DATABASE_URL
   if (!url) return
   const sql = postgres(url, { max: 1 })
@@ -60,6 +63,7 @@ export async function ensureSchema(): Promise<void> {
     for (const ddl of DDL) {
       await sql.unsafe(ddl)
     }
+    ensured = true
   } finally {
     await sql.end()
   }

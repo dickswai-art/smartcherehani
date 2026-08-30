@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/db'
 import { activationCodes } from '@/db/schemas/schema'
 import { eq, desc } from 'drizzle-orm'
+import { ensureSchema } from '@/lib/ensure-schema'
 
 // Secret admin password — stored only on server
 const ADMIN_PASS = process.env.ADMIN_PASSWORD || 'SC-ADMIN-2024'
@@ -20,6 +21,7 @@ export async function GET(req: NextRequest) {
   const pass = req.headers.get('x-admin-pass')
   if (pass !== ADMIN_PASS) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   try {
+    await ensureSchema()
     const rows = await db.select().from(activationCodes).orderBy(desc(activationCodes.createdAt))
     return NextResponse.json(rows)
   } catch (e) {
@@ -32,6 +34,7 @@ export async function POST(req: NextRequest) {
   const pass = req.headers.get('x-admin-pass')
   if (pass !== ADMIN_PASS) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   try {
+    await ensureSchema()
     const body = await req.json()
     const { payerPhone, amount, notes } = body
     if (!payerPhone) return NextResponse.json({ error: 'payerPhone required' }, { status: 400 })

@@ -2,9 +2,11 @@ import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/db'
 import { customers } from '@/db/schemas/schema'
 import { ilike, or } from 'drizzle-orm'
+import { ensureSchema } from '@/lib/ensure-schema'
 
 export async function GET(req: NextRequest) {
   try {
+    await ensureSchema()
     const q = req.nextUrl.searchParams.get('q') || ''
     let rows
     if (q.trim()) {
@@ -24,6 +26,7 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
+    await ensureSchema()
     const body = await req.json()
     const [row] = await db
       .insert(customers)

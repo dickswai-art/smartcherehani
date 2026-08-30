@@ -2,10 +2,12 @@ import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/db'
 import { activationCodes } from '@/db/schemas/schema'
 import { eq } from 'drizzle-orm'
+import { ensureSchema } from '@/lib/ensure-schema'
 
 // POST /api/codes/activate — validate & redeem a code
 export async function POST(req: NextRequest) {
   try {
+    await ensureSchema()
     const body = await req.json()
     const { code, deviceId } = body
 
