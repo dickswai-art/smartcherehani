@@ -58,7 +58,12 @@ let ensured = false
 export async function ensureSchema(): Promise<void> {
   if (ensured) return
   for (const ddl of DDL) {
-    await db.execute(sql.raw(ddl))
+    try {
+      await db.execute(sql.raw(ddl))
+    } catch (e) {
+      const detail = (e as Error & { cause?: unknown }).cause
+      throw new Error(`DDL FAILED for ${ddl.slice(0, 40)}: ${String(e)} :: CAUSE ${detail ? String(detail) : 'none'}`)
+    }
   }
   ensured = true
 }
