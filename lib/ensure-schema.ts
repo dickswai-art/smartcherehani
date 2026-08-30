@@ -1,4 +1,5 @@
-import postgres from 'postgres'
+import { sql } from 'drizzle-orm'
+import { db } from '@/db'
 
 const DDL: string[] = [
   `CREATE TABLE IF NOT EXISTS customers (
@@ -56,15 +57,8 @@ let ensured = false
 
 export async function ensureSchema(): Promise<void> {
   if (ensured) return
-  const url = process.env.DATABASE_URL
-  if (!url) return
-  const sql = postgres(url, { max: 1 })
-  try {
-    for (const ddl of DDL) {
-      await sql.unsafe(ddl)
-    }
-    ensured = true
-  } finally {
-    await sql.end()
+  for (const ddl of DDL) {
+    await db.execute(sql.raw(ddl))
   }
+  ensured = true
 }
